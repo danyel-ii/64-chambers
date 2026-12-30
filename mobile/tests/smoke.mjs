@@ -50,7 +50,7 @@ try {
       await page.keyboard.press("Tab");
       await actions[0].focus();
       await actions[0].locator(".mapActionHelp").waitFor({ state: "visible" });
-      await heading.focus();
+      await actions[0].evaluate((button) => button.blur());
       if (width === 360)
         await page.screenshot({
           path:
