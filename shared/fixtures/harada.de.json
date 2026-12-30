@@ -1,0 +1,1111 @@
+{
+  "schemaVersion": 2,
+  "practice": {
+    "plan": {
+      "target": "2027-10-15",
+      "why": "Ich möchte meine Nachbarschaft mit neuen Augen sehen.",
+      "benefits": "",
+      "levels": "",
+      "milestones": "",
+      "mind": "",
+      "skill": "",
+      "health": "",
+      "life": "",
+      "support": ""
+    },
+    "ratings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "schedule": {
+      "NW/NW": {
+        "mode": "weekly",
+        "start": "2027-01-01"
+      }
+    },
+    "days": {
+      "2027-01-01": {
+        "morning": "Atelier",
+        "actual": "",
+        "good": "",
+        "again": "",
+        "marks": {
+          "NW/NW": {
+            "statement": "Sechs Wochen lang schließe ich jeden Freitag eine kleine Studie ab.",
+            "result": "done"
+          }
+        }
+      }
+    }
+  },
+  "id": "22b7d7e2-6bcf-48a3-865f-f07eeb8803d7",
+  "title": "Offenes Atelier",
+  "focalAspiration": "Ich zeige zwölf Gemälde in meiner ersten Einzelausstellung.",
+  "domains": {
+    "NW": {
+      "id": "768bfb2c-088e-4722-b293-ee75bd29e5d4",
+      "label": "Werkreihe",
+      "icon": "Shapes",
+      "aspiration": "Zwölf Bilder im Dialog",
+      "needsReview": false,
+      "actions": {
+        "NW": {
+          "id": "f9bd8b27-b5b3-4efb-95a8-68a059976580",
+          "title": "Freitagsstudie",
+          "statement": "Sechs Wochen lang schließe ich jeden Freitag eine kleine Studie ab.",
+          "smart": {
+            "specific": "Eine Studie malen",
+            "measurable": "Eine pro Woche",
+            "achievable": "Freier Vormittag",
+            "relevant": "Farbideen für die Serie erproben",
+            "timeBound": "Sechs Freitage"
+          },
+          "confirmed": true,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994107Z"
+        },
+        "N": {
+          "id": "5e042612-5af0-4832-8171-726788af9d9d",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994110Z"
+        },
+        "NE": {
+          "id": "ae291723-041c-4832-86f4-5c8ca3d01533",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994112Z"
+        },
+        "W": {
+          "id": "847d21e1-68d2-4fa2-9510-2a4698b0bd92",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994114Z"
+        },
+        "E": {
+          "id": "7d1433fc-db08-42c4-bcd7-62dd068aeb08",
+          "title": "",
+          "statement": "Skizzen ordnen",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994117Z"
+        },
+        "SW": {
+          "id": "a7bb317a-091e-4481-b8b2-f2eb4ac58047",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994120Z"
+        },
+        "S": {
+          "id": "e04e1ea2-eb03-4dab-a4de-6cf4e5a73af8",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994122Z"
+        },
+        "SE": {
+          "id": "4349a242-8265-4cf2-bbef-f630c5693487",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994124Z"
+        }
+      }
+    },
+    "N": {
+      "id": "6e4ad392-9f71-4303-bfb9-51b0a3a0d86d",
+      "label": "Farbe",
+      "icon": "Palette",
+      "aspiration": "",
+      "needsReview": false,
+      "actions": {
+        "NW": {
+          "id": "26063276-045a-48ec-bcbf-30f42025b7b6",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994128Z"
+        },
+        "N": {
+          "id": "b868b39f-2113-4415-b6e7-c0d6c383cbd1",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994130Z"
+        },
+        "NE": {
+          "id": "77784aab-6728-4763-94f5-e4aff605d2d2",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994133Z"
+        },
+        "W": {
+          "id": "a9c06ad3-db9a-44d6-9743-b1233e12199e",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994135Z"
+        },
+        "E": {
+          "id": "2a559e0f-fc3b-464d-8c64-c7fefff36f23",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994137Z"
+        },
+        "SW": {
+          "id": "e7b15065-b54f-4c1e-aa85-a5041a2cf8dc",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994139Z"
+        },
+        "S": {
+          "id": "4036d983-569d-49f7-b27d-e0eaaa3919b3",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994142Z"
+        },
+        "SE": {
+          "id": "2aa9cdfb-0b62-453e-b590-1ddce808edcf",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994144Z"
+        }
+      }
+    },
+    "NE": {
+      "id": "5843dff9-f006-46c1-aaaa-550cea1f4e4c",
+      "label": "Atelier",
+      "icon": "House",
+      "aspiration": "",
+      "needsReview": false,
+      "actions": {
+        "NW": {
+          "id": "8a1afcf4-aded-4a72-bd6e-c9b2e88db9c0",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994148Z"
+        },
+        "N": {
+          "id": "e43b7b77-f373-4b71-b386-bd9cf079d8d5",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994150Z"
+        },
+        "NE": {
+          "id": "dfb8da5b-2af7-4af8-b293-3377cbf08990",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994152Z"
+        },
+        "W": {
+          "id": "2e3cb3f9-14af-409d-9f1a-4d35764bb81b",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994154Z"
+        },
+        "E": {
+          "id": "7be40fb8-0a8a-4872-b5aa-0d4801c1da4a",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994157Z"
+        },
+        "SW": {
+          "id": "fc2282c6-0998-4310-8242-09c69a9eee5e",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994159Z"
+        },
+        "S": {
+          "id": "f3982e21-37a8-4159-95c9-c9d2264e4b0d",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994161Z"
+        },
+        "SE": {
+          "id": "8074188e-01d4-4806-a7b0-d250d6029027",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994164Z"
+        }
+      }
+    },
+    "W": {
+      "id": "61b5ad78-2082-4f19-951a-57144782b179",
+      "label": "Zeit",
+      "icon": "Sun",
+      "aspiration": "",
+      "needsReview": false,
+      "actions": {
+        "NW": {
+          "id": "9ae642c7-44b7-4bb3-acbf-f4d0035489b2",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994168Z"
+        },
+        "N": {
+          "id": "5ec24373-9770-46e1-b969-454866bcea68",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994170Z"
+        },
+        "NE": {
+          "id": "d828babc-f88f-4773-b709-2b4ccaef02e3",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994172Z"
+        },
+        "W": {
+          "id": "5f5843eb-8108-4ca7-8a55-128e7f4bbf0a",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994174Z"
+        },
+        "E": {
+          "id": "a3069f9a-b051-4911-acd1-c5a301cc37e1",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994177Z"
+        },
+        "SW": {
+          "id": "4d04c14f-ea37-45af-916b-62eb36b10029",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994179Z"
+        },
+        "S": {
+          "id": "4a444856-40dc-4dda-975c-82e68abe6cbc",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994181Z"
+        },
+        "SE": {
+          "id": "fba7f511-e1cd-469d-8a3d-b55f459e3b0a",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994183Z"
+        }
+      }
+    },
+    "E": {
+      "id": "332978ed-bf62-486d-81e7-13bdb5ad8436",
+      "label": "Rahmen",
+      "icon": "BookOpen",
+      "aspiration": "",
+      "needsReview": false,
+      "actions": {
+        "NW": {
+          "id": "d34fb229-5f77-48dd-b8fb-8313fba6db26",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994187Z"
+        },
+        "N": {
+          "id": "66aad0c8-ae52-4149-b108-c6a886ce3edb",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994190Z"
+        },
+        "NE": {
+          "id": "1d41f677-6da4-4ca7-97d1-ba270819899d",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994192Z"
+        },
+        "W": {
+          "id": "60d46490-3d4a-4499-af17-270a02c91dbf",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994194Z"
+        },
+        "E": {
+          "id": "bf1c3de1-e5f4-40e5-bdba-7c09270b2047",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994197Z"
+        },
+        "SW": {
+          "id": "a71c805d-cbad-4698-a3cc-c01234910bd8",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994199Z"
+        },
+        "S": {
+          "id": "315d3513-6fa7-4a7c-99aa-8ab8922ae13d",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994202Z"
+        },
+        "SE": {
+          "id": "780fb477-de38-453d-89b2-eeaea8e86fe2",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994204Z"
+        }
+      }
+    },
+    "SW": {
+      "id": "93674198-1fd5-4e3b-8f98-78db4101cc53",
+      "label": "Raum",
+      "icon": "Leaf",
+      "aspiration": "",
+      "needsReview": false,
+      "actions": {
+        "NW": {
+          "id": "b3f26ea9-e60a-408c-b005-c778bbf36684",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994209Z"
+        },
+        "N": {
+          "id": "f57745cd-7975-4768-b089-4d11f20d07af",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994211Z"
+        },
+        "NE": {
+          "id": "00b3a57d-454c-419e-80d9-d8000cb5d202",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994213Z"
+        },
+        "W": {
+          "id": "915a0838-3f9b-4e19-bf82-d0dd65205b29",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994216Z"
+        },
+        "E": {
+          "id": "d997ef05-839d-4110-81e8-e140e199fc17",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994218Z"
+        },
+        "SW": {
+          "id": "f7a87990-cd4b-4839-ba9f-a71428ab2fcb",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994220Z"
+        },
+        "S": {
+          "id": "56618367-f475-46b0-9787-495aaee76c94",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994223Z"
+        },
+        "SE": {
+          "id": "014aad44-7205-4e03-a1eb-4f0dabf87c05",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994225Z"
+        }
+      }
+    },
+    "S": {
+      "id": "06e9d3ab-4d85-4423-ad4e-353255a0057c",
+      "label": "Publikum",
+      "icon": "Users",
+      "aspiration": "",
+      "needsReview": false,
+      "actions": {
+        "NW": {
+          "id": "ca9ae3f5-87ed-4519-aadc-d5a8e6924296",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994229Z"
+        },
+        "N": {
+          "id": "465a8aa7-31bc-4d40-ac0b-5aa472c079c6",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994231Z"
+        },
+        "NE": {
+          "id": "c8993be8-48e2-4266-a5d5-e1c56e083879",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994234Z"
+        },
+        "W": {
+          "id": "6e323199-282e-45c9-b433-cefc1e65b461",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994236Z"
+        },
+        "E": {
+          "id": "d1bb9197-274a-410e-ae50-3eed44055718",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994238Z"
+        },
+        "SW": {
+          "id": "8ee467f9-a824-48e0-95ee-81505f867642",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994240Z"
+        },
+        "S": {
+          "id": "234afe9e-7e7a-4037-b139-49820892002d",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994243Z"
+        },
+        "SE": {
+          "id": "23e16e27-8ecc-43bb-9664-f569be1cb219",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994245Z"
+        }
+      }
+    },
+    "SE": {
+      "id": "e6e98df6-fa86-4042-bc35-d742eb2a3491",
+      "label": "Finanzen",
+      "icon": "Wallet",
+      "aspiration": "",
+      "needsReview": false,
+      "actions": {
+        "NW": {
+          "id": "a6b59218-c880-4f92-bb86-3d8c70c12397",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994249Z"
+        },
+        "N": {
+          "id": "2123d6c5-a21a-4b3a-9273-00766c9b464a",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994251Z"
+        },
+        "NE": {
+          "id": "1cbac922-ea2d-4151-8c06-f07f57e3debe",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994254Z"
+        },
+        "W": {
+          "id": "1363f656-4dd3-4895-b1cc-63dfe4567fe3",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994256Z"
+        },
+        "E": {
+          "id": "456cba39-7255-4111-a20b-5e650708ffd6",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994258Z"
+        },
+        "SW": {
+          "id": "70633aef-34b4-4a7a-9995-7fc3dfc87429",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994261Z"
+        },
+        "S": {
+          "id": "233b84d8-bf73-4816-b617-49372902e25c",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994263Z"
+        },
+        "SE": {
+          "id": "98e6a502-f1d8-406f-ae77-3ba47fd5f0d0",
+          "title": "",
+          "statement": "",
+          "smart": {
+            "specific": "",
+            "measurable": "",
+            "achievable": "",
+            "relevant": "",
+            "timeBound": ""
+          },
+          "confirmed": false,
+          "needsReview": false,
+          "updatedAt": "2026-12-30T11:08:59.994265Z"
+        }
+      }
+    }
+  },
+  "createdAt": "2026-12-30T11:08:59.994266Z",
+  "updatedAt": "2026-12-30T11:08:59.994267Z"
+}

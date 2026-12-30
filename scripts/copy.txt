@@ -1,0 +1,164 @@
+app|Enter the Harada (64 Chambers)|Enter the Harada (64 Chambers)
+confirm|Is this a SMART action within your own control that supports the desired state?|Ist dies eine SMART formulierte Handlung, die in deinem eigenen Einflussbereich liegt und den gewünschten Zustand unterstützt?
+control|Choose your own action. “My colleagues will recognize my expertise” depends on others.|Wähle deine eigene Handlung. „Meine Kollegen werden meine Kompetenz anerkennen“ hängt von anderen ab.
+statement|Full statement|Vollständige Formulierung
+title|Title|Titel
+focus|Focal aspiration|Tiefstes Anliegen
+domain|Domain|Lebensbereich
+state|Desired state|Gewünschter Zustand
+workshop|Congruent action|Stimmige Handlung
+actions|Actions formulated|Handlungen formuliert
+draft|Draft|Entwurf
+review|Review needed|Prüfung nötig
+complete|Confirmed|Bestätigt
+empty|Empty|Leer
+context|First fill the focus, domain and desired state and review the state.|Ergänze zuerst Anliegen, Bereich und Zielzustand und prüfe den Zustand.
+setup|Guided setup|Einrichtung
+summary|Review entries|Einträge prüfen
+back|Back|Zurück
+skip|Skip|Überspringen
+next|Next|Weiter
+open|Open map|Zielkarte öffnen
+overview|Overview|Übersicht
+sheet|Full worksheet|Gesamtübersicht
+list|List|Liste
+grid|Grid|Raster
+fit|Fit to screen|An Bildschirm anpassen
+new|New map|Neue Zielkarte
+import|Import map|Zielkarte importieren
+export|Export|Exportieren
+edit|Edit|Bearbeiten
+rename|Rename|Umbenennen
+duplicate|Duplicate|Duplizieren
+delete|Delete|Löschen
+replace|Replace and keep backup|Ersetzen und Sicherung behalten
+collision|Already exists. Import a copy or replace?|Schon vorhanden. Kopie importieren oder ersetzen?
+copy|Copy|Kopie
+cancel|Cancel|Abbrechen
+yes|Yes|Ja
+no|No|Nein
+sure|Are you sure?|Bist du sicher?
+invalid|Invalid document, image or archive. Check format and size.|Ungültiges Dokument, Bild oder Archiv. Format und Größe prüfen.
+version|Unsupported schema version.|Nicht unterstützte Schemaversion.
+io|Operation failed. Check storage and permissions.|Vorgang fehlgeschlagen. Speicherplatz und Berechtigungen prüfen.
+missing|Missing image|Bild fehlt
+json|JSON excludes image files. Use .atlas for pictures.|JSON enthält keine Bilddateien. Für Bilder .atlas verwenden.
+bundle|Export including images|Mit Bildern exportieren
+text|Export text only|Nur Text exportieren
+add|Add image|Bild hinzufügen
+choose|Choose photo|Foto auswählen
+camera|Take photo|Foto aufnehmen
+crop|Crop|Zuschneiden
+change|Replace image|Bild ersetzen
+remove|Remove image|Bild entfernen
+alt|Image description|Bildbeschreibung
+save|Save|Speichern
+icon|Symbol and paper|Symbol und Papier
+plain|Plain|Ohne Symbol
+addAction|Add action|Handlung hinzufügen
+editDomain|Edit domain label|Bereich umbenennen
+reconfirm|Confirm again|Erneut bestätigen
+print|Print / Save PDF|Drucken / PDF sichern
+zoom|Zoom|Zoom
+menu|Menu|Menü
+home|My maps|Meine Zielkarten
+untitled|Untitled|Ohne Titel
+details|Entries|Einträge
+recover|Recovery copy|Sicherungskopie
+help|Enter keeps the value or skips. /back goes back, /clear removes text, /en or /de switches language, /quit exits.|Eingabe behält den Wert oder überspringt. /back geht zurück, /clear entfernt Text, /en oder /de wechselt die Sprache, /quit beendet.
+select|Choose position|Position wählen
+slot|Action position|Handlungsposition
+number|Entry number|Eintragsnummer
+resume|Continue setup|Einrichtung fortsetzen
+show|Display worksheet|Arbeitsblatt anzeigen
+validate|Validate document|Dokument prüfen
+media|Images|Bilder
+attach|Attach local image|Lokales Bild anfügen
+lang|Interface language|Oberflächensprache
+output|Destination file|Zieldatei
+file|File|Datei
+format|Format|Format
+cell|Cell path|Zellpfad
+size|Image exceeds 15 MiB or 40 MP. Choose a smaller file.|Bild über 15 MiB oder 40 MP. Kleinere Datei wählen.
+suggestions|Optional examples|Mögliche Beispiele
+examples|Work · Learning · Relationships · Health · Community · Home · Finances · Creativity|Beruf · Lernen · Beziehungen · Gesundheit · Gemeinschaft · Zuhause · Finanzen · Kreativität
+icons|Compass,Briefcase,Book,Connection,Pulse,People,House,Wallet,Palette,Leaf,Sun,Sprout,Shapes|Kompass,Aktentasche,Buch,Verbundenheit,Puls,Menschen,Haus,Geldbörse,Palette,Blatt,Sonne,Keimling,Formen
+colors|Ivory,Clay,Sage,Sky|Elfenbein,Ton,Salbei,Himmelblau
+reduced|Reduce motion|Bewegung reduzieren
+loading|Loading…|Laden…
+retry|Retry|Erneut versuchen
+goal|Long-term goal|Langfristiges Ziel
+area|Supporting area|Baustein
+areaEdit|Edit supporting area|Baustein bearbeiten
+goalQ|What will you achieve? Describe a result you can recognize. Set a date in your plan.|Was willst du erreichen? Beschreibe ein erkennbares Ergebnis. Lege im Plan ein Datum fest.
+goalQEx|“I open a solo exhibition with twelve paintings.” Avoid “Be successful.”|„Ich eröffne eine Einzelausstellung mit zwölf Bildern.“ Vermeide „Erfolgreich sein.“
+areaQ|What would help you reach this goal? Name one skill, condition or part of the work.|Was hilft dir, das Ziel zu erreichen? Nenne eine Fähigkeit, Voraussetzung oder Teilaufgabe.
+areaQEx|“Develop a body of work” supports the exhibition. “Paint on Friday” is already an action.|„Eine Werkreihe entwickeln“ unterstützt die Ausstellung. „Freitags malen“ ist bereits eine Handlung.
+note|What would success here look like? (optional)|Woran erkennst du hier Erfolg? (optional)
+actQ|What can you do yourself to strengthen this area? Choose a repeatable routine or a task with a deadline.|Was kannst du selbst für diesen Baustein tun? Wähle eine Routine oder eine Aufgabe mit Frist.
+actQEx|“Finish one small study every Friday for six weeks.” Avoid “Get discovered.”|„Sechs Wochen lang jeden Freitag eine kleine Studie abschließen.“ Vermeide „Entdeckt werden.“
+confirm2|Is this a SMART action you control that supports your area and goal?|Ist dies eine SMART formulierte Handlung in deinem Einflussbereich, die Baustein und Ziel unterstützt?
+context2|Fill in your goal and supporting area and review any flagged note.|Ergänze Ziel und Baustein und prüfe eine eventuell markierte Notiz.
+plan|Goal plan|Zielplan
+target|Target date|Zieldatum
+why|Why does this matter to you?|Warum ist dir das wichtig?
+benefits|What will change for you and others, both visibly and in how you feel?|Was ändert sich für dich und andere, sichtbar und im Erleben?
+levels|Where are you now? Describe a safe, a likely and an ambitious result.|Wo stehst du jetzt? Beschreibe ein sicheres, ein realistisches und ein ehrgeiziges Ergebnis.
+milestones|Which milestones will you reach by which dates?|Welche Meilensteine erreichst du bis wann?
+analysis|Review past successes and setbacks. What might get in the way and how will you respond?|Betrachte bisherige Erfolge und Rückschläge. Was könnte dich hindern und wie reagierst du?
+mind|Mindset|Innere Haltung
+skill|Skills|Fähigkeiten
+health|Physical condition|Körperliche Verfassung
+life|Daily life|Alltag
+support|Who could help and what will you ask for?|Wer kann helfen und worum wirst du bitten?
+self|Self-reliance|Selbstständigkeit
+ratings|How often do you do this? 1 = rarely, 10 = consistently. Choose one thing to practise.|Wie oft tust du das? 1 = selten, 10 = konsequent. Wähle einen Punkt zum Üben.
+traits|Keep promises;Adjust to change;State my views;Face difficult conversations;Use my skills;Notice others’ needs;Trust my judgement;Try new approaches;Persist through setbacks;Consider consequences;Change plans when needed;Follow through;Admit mistakes;Explore possibilities;Work independently;Start without prompting;Test improvements;Find meaning;Stay curious;Listen carefully;Prepare my tools;Connect with people;Plan ahead;Check assumptions;Own decisions;Manage distractions;Think long term;Defend priorities;Offer help;Act reliably;Describe my direction;Ask for feedback;Review my day|Zusagen einhalten;Auf Wandel reagieren;Meine Meinung sagen;Schwierige Gespräche führen;Fähigkeiten einsetzen;Bedürfnisse anderer sehen;Meinem Urteil trauen;Neues versuchen;Rückschläge überwinden;Folgen bedenken;Pläne anpassen;Vorhaben durchziehen;Fehler eingestehen;Möglichkeiten ausloten;Eigenständig arbeiten;Selbst anfangen;Verbesserungen testen;Sinn finden;Neugierig bleiben;Genau zuhören;Werkzeug vorbereiten;Kontakte knüpfen;Vorausplanen;Annahmen prüfen;Entscheidungen vertreten;Ablenkung begrenzen;Langfristig denken;Prioritäten verteidigen;Hilfe anbieten;Verlässlich handeln;Meine Richtung beschreiben;Feedback einholen;Den Tag reflektieren
+practice|Practice|Praxis
+schedule|Schedule|Zeitplan
+off|Unscheduled|Ohne Termin
+daily|Daily|Täglich
+weekly|Weekly|Wöchentlich
+once|Once|Einmal
+start|Start or due date|Start oder Fälligkeit
+routines|Routine sheet|Routinen
+diary|Daily diary|Tagebuch
+today|Today|Heute
+date|Date|Datum
+done|Done|Erledigt
+missed|Missed|Ausgelassen
+unset|Unmarked|Offen
+morning|What matters today? Plan your time.|Was zählt heute? Plane deine Zeit.
+actual|What actually happened?|Was ist tatsächlich geschehen?
+good|What went well? What did you learn?|Was lief gut? Was hast du gelernt?
+again|What would you do differently tomorrow?|Was machst du morgen anders?
+hint|Choose a written action and set its schedule. Start with a few routines.|Wähle eine formulierte Handlung und lege den Zeitplan fest. Beginne mit wenigen Routinen.
+history|Recorded actions|Erfasste Handlungen
+legacy|Original 17-question worksheet|Ursprünglicher Bogen mit 17 Fragen
+method|One goal, eight supporting areas and your own daily practice.|Ein Ziel, acht Bausteine und deine tägliche Praxis.
+until|Last date (optional)|Letzter Tag (optional)
+areaHelp|How does this action strengthen the area and help you reach your goal?|Wie stärkt diese Handlung deinen Baustein und hilft dir beim Erreichen deines Ziels?
+stop|Stop repeating|Wiederholung beenden
+quick|Write the action and set its schedule|Handlung schreiben und einplanen
+cover|Cover image|Titelbild
+selfHelp|Reflect on your own experience. These prompts are an independent adaptation.|Denke an deine eigenen Erfahrungen. Diese Fragen sind eine eigenständige Adaption.
+invalidDate|Check the date and range.|Datum und Zeitraum prüfen.
+mapName|Map name (optional)|Name der Zielkarte (optional)
+mapHint|Choose any name|Name frei wählen
+switchMap|Switch map|Zielkarte wechseln
+manageMap|Manage map|Zielkarte verwalten
+findMap|Search by name or goal|Nach Name oder Ziel suchen
+clearSearch|Clear search|Suche löschen
+sortMaps|Sort maps|Zielkarten sortieren
+recent|Last edited|Zuletzt bearbeitet
+alphabetical|Name A–Z|Name A–Z
+activeMaps|Active|Aktiv
+archivedMaps|Archive|Archiv
+pinMap|Pin to top|Oben anheften
+unpinMap|Unpin|Lösen
+archiveMap|Archive|Archivieren
+restoreMap|Restore|Wiederherstellen
+mapDelete|Delete this map and its diary?|Diese Zielkarte samt Tagebuch löschen?
+noMatches|No maps match your search.|Keine passenden Zielkarten.
+noActive|All your maps are in the archive.|Alle Zielkarten befinden sich im Archiv.
+noArchived|Your archive is empty.|Dein Archiv ist leer.

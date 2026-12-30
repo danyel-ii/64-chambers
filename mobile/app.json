@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "64 Chambers",
+    "slug": "clarity-atlas",
+    "version": "1.0.3",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "local.clarity.atlas",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive.png",
+        "backgroundColor": "#f8f6ef"
+      },
+      "versionCode": 4
+    },
+    "plugins": [
+      "expo-image-picker"
+    ],
+    "updates": {
+      "enabled": false
+    },
+    "platforms": [
+      "android"
+    ],
+    "icon": "./assets/icon.png"
+  }
+}
