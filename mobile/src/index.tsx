@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Bookmark,
   BookOpen,
   BriefcaseBusiness,
   CalendarDays,
@@ -66,6 +67,9 @@ import {
 } from "./model";
 import * as io from "./io";
 import { automaticCover, covers, MapCoverThumb } from "./covers";
+import { IconButton } from "./icon-button";
+import { MapPicker } from "./map-picker";
+import { readMapPlace, type MapPlace } from "./map-place";
 import {
   Inventory,
   readShelf,
@@ -130,10 +134,14 @@ function Mini({ p }: { p: Slot }) {
     </div>
   );
 }
-function Cover() {
+function Cover({ compact }: { compact: boolean }) {
   return (
-    <div className="cover" aria-hidden>
-      <svg viewBox="0 0 360 232" fill="none">
+    <div className={compact ? "cover coverRibbon" : "cover"} aria-hidden>
+      <svg
+        viewBox={compact ? "49 59 262 100" : "0 0 360 232"}
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+      >
         <defs>
           <clipPath id="frame">
             <path d="M56 17h248v198H56z" />
@@ -219,6 +227,10 @@ function App() {
     [paper, setPaper] = useState("A4"),
     [include, setInclude] = useState(false);
   const [day, setDay] = useState(localDay());
+  const [lastPlace, setLastPlace] = useState<MapPlace>();
+  const [recentIds, setRecentIds] = useState<string[]>([]);
+  const picker = useRef<HTMLDialogElement>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const dirty = useRef(false),
     lock = useRef(false);
   function fail(e: unknown) {
@@ -245,6 +257,17 @@ function App() {
       if ((await io.read("lang")) === "de") setLang("de");
       setReduced((await io.read("motion")) === "1");
       setShelf(readShelf(await io.read("mapLibrary")));
+      try {
+        const ids: unknown = JSON.parse((await io.read("recentMaps")) || "[]");
+        if (Array.isArray(ids))
+          setRecentIds(
+            ids
+              .filter((id): id is string => typeof id === "string")
+              .slice(0, 12),
+          );
+      } catch {
+        // Fall back to the library's existing date order.
+      }
       await refresh();
     })()
       .catch(fail)
@@ -253,6 +276,17 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+  useEffect(() => {
+    const place: MapPlace | undefined =
+      view === "panel" || view === "action"
+        ? { view: "panel", p }
+        : view === "diary" && pr
+          ? { view: "diary", day }
+          : undefined;
+    if (!place) return;
+    setLastPlace(place);
+    persist({ ["place/" + a.id]: JSON.stringify(place) }).catch(fail);
+  }, [a.id, view, p, day, Boolean(pr)]);
   function preference(k: string, v: string) {
     persist({ [k]: v }).catch(fail);
   }
@@ -393,6 +427,18 @@ function App() {
       await save(backup);
     }
     if (write) await save(b, extra);
+    const place = readMapPlace(
+      await io.read("place/" + b.id),
+      Boolean(b.practice),
+    );
+    if (dirty.current) throw Error("io");
+    const opened = [b.id, ...recentIds.filter((id) => id !== b.id)].slice(
+      0,
+      12,
+    );
+    setRecentIds(opened);
+    preference("recentMaps", JSON.stringify(opened));
+    setLastPlace(place);
     setArchived(shelf.items[b.id] === "archived");
     setDay(localDay());
     assign(b);
@@ -420,6 +466,7 @@ function App() {
       await storeShelf({ ...shelf, items });
     }
     await io.remove("doc/" + id);
+    await io.remove("place/" + id);
     setDocs((prev) => prev.filter((d) => d.id !== id));
   }
   function duplicateMap(doc: Atlas) {
@@ -431,6 +478,7 @@ function App() {
     work(async () => {
       // A quick switch can happen while the last editor write is still pending.
       await chain;
+      if (dirty.current) throw Error("io");
       const raw = await io.read("doc/" + id);
       check(raw);
       const doc = parse(raw);
@@ -452,6 +500,19 @@ function App() {
         op === "cover" ? "media" : op === "export" ? "export" : "overview",
       );
     });
+  }
+  function resumePlace(place: MapPlace) {
+    if (place.view === "panel") openPanel(place.p);
+    else {
+      setDay(place.day);
+      go("diary");
+    }
+  }
+  function showMapPicker() {
+    if (saving || busy()) return;
+    flushSync(() => setPickerOpen(true));
+    picker.current?.showModal();
+    refresh().catch(fail);
   }
   function create(legacy = false) {
     work(() => open(fresh(legacy), "setup", {}, true));
@@ -631,13 +692,9 @@ function App() {
   }
   function switchList() {
     return (
-      <button
-        aria-label={list ? t.grid : t.list}
-        title={list ? t.grid : t.list}
-        onClick={() => setList(!list)}
-      >
+      <IconButton label={list ? t.grid : t.list} onClick={() => setList(!list)}>
         {list ? <LayoutGrid aria-hidden /> : <List aria-hidden />}
-      </button>
+      </IconButton>
     );
   }
   function reviewState(pos: Pos) {
@@ -733,23 +790,21 @@ function App() {
         {view === "setup" ? (
           <>
             <div className="row">
-              <button
+              <IconButton
                 className="secondary"
-                aria-label={t.previousStep}
-                title={t.previousStep}
+                label={t.previousStep}
                 disabled={n === 0}
                 onClick={() => step(n - 1)}
               >
                 <ArrowLeft aria-hidden />
-              </button>
-              <button
+              </IconButton>
+              <IconButton
                 className="primary"
-                aria-label={body.trim() ? t.next : t.skip}
-                title={body.trim() ? t.next : t.skip}
+                label={body.trim() ? t.next : t.skip}
                 onClick={() => step(n + 1)}
               >
                 <ArrowRight aria-hidden />
-              </button>
+              </IconButton>
             </div>
             <button className="wide link" onClick={() => tab("overview")}>
               {t.open}
@@ -952,35 +1007,30 @@ function App() {
       case "home":
         return (
           <>
-            {!docs.length && !loading && <Cover />}
+            {!docs.length && !loading && <Cover compact={false} />}
             <h1 className="bookTitle" tabIndex={-1}>
               {t.app.slice(0, t.app.indexOf("("))}
               <span>{t.app.slice(t.app.indexOf("("))}</span>
             </h1>
             {!docs.length && !loading && <p className="quote">{t.method}</p>}
+            {docs.length > 0 && <Cover compact />}
             <div className="mapActions">
-              <button
+              <IconButton
                 className="primary"
-                aria-label={t.new}
+                label={t.new}
                 disabled={loading}
                 onClick={() => create()}
               >
                 <FilePlus2 aria-hidden />
-                <span className="mapActionHelp" aria-hidden>
-                  {t.new}
-                </span>
-              </button>
-              <button
+              </IconButton>
+              <IconButton
                 className="secondary"
-                aria-label={t.import}
+                label={t.import}
                 disabled={loading}
                 onClick={() => work(importAtlas)}
               >
                 <FileInput aria-hidden />
-                <span className="mapActionHelp" aria-hidden>
-                  {t.import}
-                </span>
-              </button>
+              </IconButton>
             </div>
             {docs.length > 0 && (
               <Inventory
@@ -1039,19 +1089,39 @@ function App() {
             <div className="split">
               <span className="kicker">{t.overview}</span>
               <div className="tools">
-                <button
-                  aria-label={t.mapCover}
-                  title={t.mapCover}
+                <IconButton
+                  label={t.mapCover}
                   onClick={() =>
                     go("media", { k: "focal", caption: a.focalAspiration })
                   }
                 >
                   <ImagePlus aria-hidden />
-                </button>
+                </IconButton>
                 {switchList()}
               </div>
             </div>
             <h1 tabIndex={-1}>{a.title || (pr ? t.goal : t.focus)}</h1>
+            {lastPlace && (
+              <button
+                className="line resumePlace"
+                onClick={() => resumePlace(lastPlace)}
+              >
+                <Bookmark aria-hidden />
+                <span>
+                  {t.resumePlace}
+                  <small>
+                    {lastPlace.view === "diary"
+                      ? new Date(
+                          lastPlace.day + "T12:00:00",
+                        ).toLocaleDateString(lang, { dateStyle: "long" })
+                      : lastPlace.p === "C"
+                        ? goal
+                        : a.domains[lastPlace.p].label || lastPlace.p}
+                  </small>
+                </span>
+                <ArrowUpRight aria-hidden />
+              </button>
+            )}
             {a.focalAspiration && <p className="quote">{a.focalAspiration}</p>}
             {pr?.plan.target && (
               <small>
@@ -1312,22 +1382,20 @@ function App() {
         <div className="bar">
           {(view !== "home" || forwardPages.length > 0) && (
             <div className="historyControls">
-              <button
-                aria-label={t.back}
-                title={t.back}
+              <IconButton
+                label={t.back}
                 disabled={stack.length < 2 || saving}
                 onClick={back}
               >
                 <ArrowLeft aria-hidden />
-              </button>
-              <button
-                aria-label={t.forward}
-                title={t.forward}
+              </IconButton>
+              <IconButton
+                label={t.forward}
                 disabled={!forwardPages.length || saving}
                 onClick={forward}
               >
                 <ArrowRight aria-hidden />
-              </button>
+              </IconButton>
             </div>
           )}
           {home ? (
@@ -1335,11 +1403,17 @@ function App() {
           ) : (
             <button
               className="mapSwitch"
-              onClick={() => move([{ view: "home" }])}
+              onClick={showMapPicker}
+              aria-haspopup="dialog"
               aria-label={t.switchMap + " · " + title}
             >
+              <img
+                src={photos.focal || automaticCover(a.id)}
+                className="mapHeaderCover"
+                alt=""
+              />
               <strong>{title}</strong>
-              <ChevronDown />
+              <ChevronDown aria-hidden />
             </button>
           )}
           {(["en", "de"] as const).map((code) => (
@@ -1356,12 +1430,12 @@ function App() {
             </button>
           ))}
           {!home && (
-            <button
-              aria-label={t.menu}
+            <IconButton
+              label={t.menu}
               onClick={() => (view === "menu" ? back() : go("menu"))}
             >
-              <Ellipsis />
-            </button>
+              <Ellipsis aria-hidden />
+            </IconButton>
           )}
         </div>
         {error && (
@@ -1383,7 +1457,19 @@ function App() {
         )}
         {(saving || loading) && <small role="status">{t.loading}</small>}
       </header>
-      <main key={view + (page.n ?? "") + (page.p ?? "")} inert={saving}>
+      <MapPicker
+        dialog={picker}
+        visible={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        docs={docs}
+        currentId={a.id}
+        shelf={shelf}
+        recentIds={recentIds}
+        t={t}
+        open={(id) => manage(id, "open")}
+        home={() => move([{ view: "home" }])}
+      />
+      <main key={a.id + view + (page.n ?? "") + (page.p ?? "")} inert={saving}>
         {screen()}
       </main>
       {["overview", "panel", "plan", "diary", "sheet", "routines"].includes(
@@ -1417,10 +1503,9 @@ function App() {
               (view === "panel" && v === "overview") ||
               (view === "routines" && v === "diary");
             return (
-              <button
+              <IconButton
                 key={v}
-                title={label}
-                aria-label={label}
+                label={label}
                 aria-current={active ? "page" : undefined}
                 className={active ? "on" : ""}
                 onClick={() => {
@@ -1428,7 +1513,7 @@ function App() {
                 }}
               >
                 <Icon aria-hidden />
-              </button>
+              </IconButton>
             );
           })}
         </nav>

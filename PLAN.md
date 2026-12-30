@@ -7,3 +7,4 @@
 7. Apply the full opening title and short launcher name in both languages. Preserve package IDs, check existing libraries and rebuild the deliverables.
 8. Make the Android map library searchable and sortable, with optional free-form titles, per-map controls, pins and archive. Preserve existing files and test independent editing, restart, switching, and restore.
 9. Add icon-based navigation and reversible in-app page history. Check setup, map panels, and Android Back.
+10. Refine the cover, map header and diary. Add quick switching, a saved place for each map and touch help on icon controls. Verify the workflows before installing on Android.

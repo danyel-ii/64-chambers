@@ -1,7 +1,7 @@
 {
   "name": "clarity-atlas",
   "private": true,
-  "version": "1.0.6",
+  "version": "1.0.7",
   "main": "expo/AppEntry",
   "dependencies": {
     "@noble/hashes": "^1.8.2",

@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { type Atlas, type Copy, counts, limit } from "./model";
+import { IconButton } from "./icon-button";
 
 export type Shelf = {
   order: "recent" | "alphabetical";
@@ -211,17 +212,17 @@ export function Inventory({
                   })}
                 </time>
               </button>
-              <button
+              <IconButton
                 className="mapMore"
-                aria-label={t.manageMap + " · " + name}
+                label={t.manageMap + " · " + name}
                 onClick={() => {
                   select(d);
                   setName(d.title);
                   dialog.current?.showModal();
                 }}
               >
-                <Ellipsis />
-              </button>
+                <Ellipsis aria-hidden />
+              </IconButton>
             </div>
           );
         })}
@@ -238,9 +239,9 @@ export function Inventory({
               <strong className="kicker" id="manageTitle">
                 {t.manageMap}
               </strong>
-              <button aria-label={t.cancel} onClick={close}>
-                <X />
-              </button>
+              <IconButton label={t.cancel} onClick={close}>
+                <X aria-hidden />
+              </IconButton>
             </div>
             <h2>{displayName(selected, t)}</h2>
             <form

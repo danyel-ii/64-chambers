@@ -180,3 +180,7 @@ coverThreads|Threads|Fäden
 coverLattice|Checkerboard|Schachbrett
 coverPortal|Arch|Bogen
 coverContour|Contours|Höhenlinien
+pinnedMaps|Pinned maps|Angeheftete Zielkarten
+recentMaps|Recent maps|Letzte Zielkarten
+resumePlace|Continue where you left off|An letzter Stelle fortsetzen
+pastDiary|Past entries|Frühere Einträge

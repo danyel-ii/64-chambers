@@ -21,6 +21,7 @@ try {
   const automatic = await cover.getAttribute("src");
   assert(automatic.startsWith("data:image/jpeg;base64,"));
   await click("Switch map · Chess");
+  await click("My maps");
   assert.equal(await current(), automatic);
   await click("Manage map · Chess");
   await click("Map cover");
@@ -42,6 +43,7 @@ try {
   await cover.waitFor();
   assert.notEqual(await cover.getAttribute("src"), automatic);
   await click("Switch map · Chess");
+  await click("My maps");
   await page.waitForFunction(
     (src) =>
       document.querySelector(".mapCoverThumb")?.getAttribute("src") !== src,
@@ -66,6 +68,7 @@ try {
   assert.equal(Object.keys(archive).length, 2);
 
   await click("Switch map · Chess");
+  await click("My maps");
   await click("Manage map · Chess");
   await click("Map cover");
   assert.equal(
@@ -82,6 +85,7 @@ try {
   await click("Save");
   await cover.waitFor();
   await click("Switch map · Chess");
+  await click("My maps");
   await page.waitForFunction(
     ({ saved, automatic }) => {
       const src = document.querySelector(".mapCoverThumb")?.getAttribute("src");

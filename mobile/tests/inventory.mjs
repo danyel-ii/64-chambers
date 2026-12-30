@@ -20,6 +20,7 @@ try {
   };
   const switchMap = async (name) => {
     await click("Switch map · " + name);
+    await click("My maps");
     await maps.first().waitFor();
   };
   const open = (name) => maps.filter({ hasText: name }).first().click();

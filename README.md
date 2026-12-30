@@ -8,7 +8,7 @@ Offline English/German Harada practice on Android and the Python command line. T
 
 ## My maps
 
-Tap the **page with a plus** to create a map and enter any name in the optional field. The **page with an inward arrow** imports a map. Both buttons show their labels on hover and keyboard focus. Tap the name at the top to return to **My maps**, even with the goal and areas still blank. You can create several independent maps this way. An unnamed map uses the goal as its display name, or **Untitled** if both fields are empty. No category is required.
+Tap the **page with a plus** to create a map and enter any name in the optional field. The **page with an inward arrow** imports a map. Both buttons show their labels on hover and keyboard focus. Tap the map name at the top to open the picker. It shows pinned and recent maps and a **My maps** shortcut, even with the goal and areas still blank. You can create several independent maps this way. An unnamed map uses the goal as its display name, or **Untitled** if both fields are empty. No category is required.
 
 * Tap a row to open the map. Search the current tab by name or goal. Sort by last edit or alphabetically. Pinned maps stay at the top.
 * Use **⋯** beside a map to rename, pin, duplicate, export, archive or delete it. Archiving removes a pin and keeps the map available under **Archive**. Choose **Restore** to return it to **Active**. Deletion asks for confirmation.
@@ -23,7 +23,7 @@ Open **Map cover** from the image icon above a map or from its **⋯** menu. Cho
 
 ## Navigation
 
-Use the header’s left and right arrows to revisit screens in the current map. The right arrow becomes available after going back. The bottom toolbar uses icons for the map, plan, diary, full sheet, and export. Each icon has an English and German accessibility label. During setup, use the arrows below the question to move one step at a time.
+Use the header’s left and right arrows to revisit screens in the current map. The right arrow becomes available after going back. The bottom toolbar uses icons for the map, plan, diary, full sheet, and export. Each toolbar icon has an English and German accessibility label. Hold an icon to read its label on a touchscreen. During setup, use the arrows below the question to move one step at a time. **Continue where you left off** on a map’s overview takes you to its last chamber or diary date. The device saves that position per map.
 
 ## First session
 

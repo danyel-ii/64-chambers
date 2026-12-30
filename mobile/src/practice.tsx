@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
+import { IconButton } from "./icon-button";
 import {
   Atlas,
   Copy,
@@ -199,14 +200,10 @@ export function PracticePage({
       </>
     );
   const dateBar = (
-    <div className="row">
-      <button
-        aria-label={t.previousDay}
-        title={t.previousDay}
-        onClick={() => setDay(shift(day, -1))}
-      >
-        <ChevronLeft />
-      </button>
+    <div className="row diaryDateBar">
+      <IconButton label={t.previousDay} onClick={() => setDay(shift(day, -1))}>
+        <ChevronLeft aria-hidden />
+      </IconButton>
       <input
         style={{ flex: 4 }}
         type="date"
@@ -216,13 +213,9 @@ export function PracticePage({
           if (e.target.value) setDay(e.target.value);
         }}
       />
-      <button
-        aria-label={t.nextDay}
-        title={t.nextDay}
-        onClick={() => setDay(shift(day, 1))}
-      >
-        <ChevronRight />
-      </button>
+      <IconButton label={t.nextDay} onClick={() => setDay(shift(day, 1))}>
+        <ChevronRight aria-hidden />
+      </IconButton>
       <button className="link" onClick={() => setDay(localDay())}>
         {t.today}
       </button>
@@ -360,31 +353,49 @@ export function PracticePage({
               ))}
             </>
           )}
-          <Field
-            label={t[k]}
-            value={d[k]}
-            set={(v) => journal((x) => (x[k] = v))}
-          />
+          <div className="diaryWriting">
+            <Field
+              label={t[k]}
+              value={d[k]}
+              set={(v) => journal((x) => (x[k] = v))}
+            />
+          </div>
         </React.Fragment>
       ))}
-      <details>
-        <summary>{t.history}</summary>
+      <details className="diaryHistory">
+        <summary>{t.pastDiary}</summary>
         {Object.keys(pr.days)
           .sort()
           .reverse()
-          .map((v) => (
-            <button
-              className="line"
-              key={v}
-              onClick={() => {
-                setDay(v);
-                scrollTo(0, 0);
-              }}
-            >
-              {v}
-              <ChevronRight />
-            </button>
-          ))}
+          .map((v) => {
+            const entry = pr.days[v];
+            const excerpt =
+              entry.good.trim() ||
+              entry.actual.trim() ||
+              entry.again.trim() ||
+              entry.morning.trim();
+            return (
+              <button
+                className="line diaryEntry"
+                key={v}
+                onClick={() => {
+                  setDay(v);
+                  scrollTo(0, 0);
+                }}
+              >
+                <span>
+                  <time dateTime={v}>
+                    {new Date(v + "T12:00:00").toLocaleDateString(
+                      document.documentElement.lang,
+                      { dateStyle: "long" },
+                    )}
+                  </time>
+                  {excerpt && <small>{excerpt}</small>}
+                </span>
+                <ChevronRight aria-hidden />
+              </button>
+            );
+          })}
       </details>
     </>
   );

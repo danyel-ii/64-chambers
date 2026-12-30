@@ -666,30 +666,56 @@ main > h1 {
   height: 35px;
   stroke-width: 1.5;
 }
-.mapActionHelp {
+.iconButton {
+  position: relative;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.iconHelpText {
   display: none;
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   top: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
-  max-width: 100%;
+  max-width: min(154px, 42vw);
   padding: 6px 10px;
   border-radius: var(--radius);
   background: var(--ink);
   color: var(--paper);
   font-size: .82rem;
   line-height: 1.25;
+  white-space: normal;
   pointer-events: none;
 }
-.mapActions button:focus-visible .mapActionHelp {
+.iconButton:focus-visible .iconHelpText,
+.iconHelpText.shown {
   display: block;
 }
 @media (hover: hover) {
-  .mapActions button:not(:disabled):hover .mapActionHelp {
+  .iconButton:not(:disabled):hover .iconHelpText {
     display: block;
   }
+}
+nav .iconHelpText {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+nav .iconButton:first-child .iconHelpText,
+.historyControls .iconButton .iconHelpText {
+  left: 0;
+  transform: none;
+}
+nav .iconButton:last-child .iconHelpText,
+.mapMore .iconHelpText,
+.mapDialog .split .iconHelpText,
+.bar > .iconButton:last-child .iconHelpText,
+.tools .iconButton:last-child .iconHelpText {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 .shelfTabs,
 .mapSearch,
@@ -953,3 +979,46 @@ nav button svg {
 }
 .coverLibrary button { min-width: 0; border: 1px solid var(--line); }
 .coverLibrary button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cover.coverRibbon {
+  height: clamp(46px, 14vw, 64px);
+  aspect-ratio: auto;
+  margin: 0 2px 18px 0;
+}
+.mapSwitch .mapHeaderCover {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.mapPicker section { margin: 10px 0 18px; }
+.mapPicker h3 { margin-bottom: 5px; }
+.pickerMap .mapCoverThumb { width: 34px; height: 34px; align-self: center; }
+.resumePlace > svg:first-child { color: var(--accent); }
+.resumePlace small { margin-top: 2px; }
+.diaryDateBar input[type="date"],
+.diaryEntry time {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.diaryWriting label {
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 16px 0 12px;
+}
+.diaryWriting textarea {
+  line-height: 32px;
+  background: repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px);
+  padding: 0 4px;
+  margin-bottom: 0;
+}
+.diaryHistory { margin-top: 20px; }
+.diaryEntry small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font: normal 1rem/1.5 Charter, Georgia, serif;
+  margin-top: 5px;
+}

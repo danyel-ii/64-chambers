@@ -193,5 +193,9 @@
   "coverThreads": "Threads",
   "coverLattice": "Checkerboard",
   "coverPortal": "Arch",
-  "coverContour": "Contours"
+  "coverContour": "Contours",
+  "pinnedMaps": "Pinned maps",
+  "recentMaps": "Recent maps",
+  "resumePlace": "Continue where you left off",
+  "pastDiary": "Past entries"
 }
