@@ -194,6 +194,7 @@ function App() {
   const [shelf, setShelf] = useState(() => readShelf(null));
   const [archived, setArchived] = useState(false);
   const [stack, setStack] = useState<Page[]>([{ view: "home" }]);
+  const [forwardPages, setForwardPages] = useState<Page[]>([]);
   const page = stack[stack.length - 1],
     { view } = page,
     p = page.p || "C",
@@ -278,25 +279,24 @@ function App() {
       fail(e);
     }
   };
-  function move(next: Page[], returning = false) {
+  function move(next: Page[], restoring = false, upcoming: Page[] = []) {
     if (lock.current || busy()) return;
     if (dirty.current) {
       setError("io");
       return;
     }
-    if (!returning) {
-      page.scroll = window.scrollY;
-      page.focus =
-        document.activeElement?.getAttribute("data-focus") || undefined;
-    }
+    page.scroll = window.scrollY;
+    const focused = document.activeElement?.getAttribute("data-focus");
+    if (focused || !restoring) page.focus = focused || undefined;
     const target = next[next.length - 1];
     flushSync(() => {
       setError(null);
       setStack(next);
+      setForwardPages(upcoming);
     });
-    scrollTo(0, returning ? target.scroll || 0 : 0);
+    scrollTo(0, restoring ? target.scroll || 0 : 0);
     const focus =
-      returning && target.focus
+      restoring && target.focus
         ? document.querySelector<HTMLElement>(
             '[data-focus="' + target.focus + '"]',
           )
@@ -305,8 +305,6 @@ function App() {
       preventScroll: true,
     });
     if (target.view === "home") {
-      setBlobs({});
-      setPhotos({});
       refresh().catch(fail);
     }
   }
@@ -329,10 +327,27 @@ function App() {
     }
     if (stack.length < 2) return false;
     const next = stack.slice(0, -1);
-    if (view === "panel")
-      turn(p, true, () => move(next, true), reduced || list);
-    else move(next, true);
+    const upcoming = view === "collision" ? [] : [page, ...forwardPages];
+    const restore = () => move(next, true, upcoming);
+    if (view === "panel") turn(p, true, restore, reduced || list);
+    else restore();
     return true;
+  }
+  function forward() {
+    const [target, ...remaining] = forwardPages;
+    if (!target || lock.current || busy()) return;
+    if (dirty.current) {
+      setError("io");
+      return;
+    }
+    const restore = () => move([...stack, target], true, remaining);
+    if (
+      target.view === "panel" &&
+      target.p &&
+      (view === "overview" || view === "panel")
+    )
+      turn(target.p, false, restore, reduced || list);
+    else restore();
   }
   window.back = back;
   useEffect(() => {
@@ -607,9 +622,12 @@ function App() {
   }
   function switchList() {
     return (
-      <button onClick={() => setList(!list)}>
-        {list ? <LayoutGrid /> : <List />}
-        {list ? t.grid : t.list}
+      <button
+        aria-label={list ? t.grid : t.list}
+        title={list ? t.grid : t.list}
+        onClick={() => setList(!list)}
+      >
+        {list ? <LayoutGrid aria-hidden /> : <List aria-hidden />}
       </button>
     );
   }
@@ -706,13 +724,22 @@ function App() {
         {view === "setup" ? (
           <>
             <div className="row">
-              <button onClick={() => (n ? step(n - 1) : back())}>
-                <ArrowLeft />
-                {t.back}
+              <button
+                className="secondary"
+                aria-label={t.previousStep}
+                title={t.previousStep}
+                disabled={n === 0}
+                onClick={() => step(n - 1)}
+              >
+                <ArrowLeft aria-hidden />
               </button>
-              <button className="primary" onClick={() => step(n + 1)}>
-                {body.trim() ? t.next : t.skip}
-                <ArrowRight />
+              <button
+                className="primary"
+                aria-label={body.trim() ? t.next : t.skip}
+                title={body.trim() ? t.next : t.skip}
+                onClick={() => step(n + 1)}
+              >
+                <ArrowRight aria-hidden />
               </button>
             </div>
             <button className="wide link" onClick={() => tab("overview")}>
@@ -994,9 +1021,7 @@ function App() {
         return (
           <>
             <div className="split">
-              <span className="kicker">
-                {t.overview}
-              </span>
+              <span className="kicker">{t.overview}</span>
               {switchList()}
             </div>
             <h1 tabIndex={-1}>{a.title || (pr ? t.goal : t.focus)}</h1>
@@ -1256,15 +1281,28 @@ function App() {
     <>
       <header>
         <div className="bar">
-          {view !== "home" && (
-            <button aria-label={t.back} onClick={back}>
-              <ArrowLeft />
-            </button>
+          {(view !== "home" || forwardPages.length > 0) && (
+            <div className="historyControls">
+              <button
+                aria-label={t.back}
+                title={t.back}
+                disabled={stack.length < 2 || saving}
+                onClick={back}
+              >
+                <ArrowLeft aria-hidden />
+              </button>
+              <button
+                aria-label={t.forward}
+                title={t.forward}
+                disabled={!forwardPages.length || saving}
+                onClick={forward}
+              >
+                <ArrowRight aria-hidden />
+              </button>
+            </div>
           )}
           {home ? (
-            <div className="brand">
-              {docs.length ? t.home : "64 Chambers"}
-            </div>
+            <div className="brand">{docs.length ? t.home : "64 Chambers"}</div>
           ) : (
             <button
               className="mapSwitch"
@@ -1322,7 +1360,7 @@ function App() {
       {["overview", "panel", "plan", "diary", "sheet", "routines"].includes(
         view,
       ) && (
-        <nav>
+        <nav aria-label={t.navigation}>
           {(
             [
               "overview",
@@ -1338,30 +1376,29 @@ function App() {
               sheet: FileText,
               export: Upload,
             }[v];
+            const label = {
+              overview: t.overview,
+              plan: t.planTab,
+              diary: t.diaryTab,
+              sheet: t.sheetTab,
+              export: t.export,
+            }[v];
+            const active =
+              view === v ||
+              (view === "panel" && v === "overview") ||
+              (view === "routines" && v === "diary");
             return (
               <button
                 key={v}
-                className={
-                  view === v ||
-                  (view === "panel" && v === "overview") ||
-                  (view === "routines" && v === "diary")
-                    ? "on"
-                    : ""
-                }
-                onClick={() => (v === "export" ? go("export") : tab(v))}
+                title={label}
+                aria-label={label}
+                aria-current={active ? "page" : undefined}
+                className={active ? "on" : ""}
+                onClick={() => {
+                  if (view !== v) go(v);
+                }}
               >
-                <Icon />
-                {v === "sheet"
-                  ? lang === "de"
-                    ? "Blatt"
-                    : "Sheet"
-                  : v === "diary"
-                    ? lang === "de"
-                      ? "Tagebuch"
-                      : "Diary"
-                    : v === "plan"
-                      ? "Plan"
-                      : t[v]}
+                <Icon aria-hidden />
               </button>
             );
           })}

@@ -17,6 +17,10 @@ Choose **New map** and enter any name in the optional field. Tap the name at the
 
 ![Example inventory](screenshots/inventory.png) ![Map controls](screenshots/manage-map.png)
 
+## Navigation
+
+Use the header’s left and right arrows to revisit screens in the current map. The right arrow becomes available after going back. The bottom toolbar uses icons for the map, plan, diary, full sheet, and export. Each icon has an English and German accessibility label. During setup, use the arrows below the question to move one step at a time.
+
 ## First session
 
 1. Choose **New map**. Write one concrete long-term goal and eight supporting areas. Skip and resume freely. The nine answers populate 17 positions because each area also appears at its panel center.

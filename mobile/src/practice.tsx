@@ -200,7 +200,11 @@ export function PracticePage({
     );
   const dateBar = (
     <div className="row">
-      <button aria-label={t.back} onClick={() => setDay(shift(day, -1))}>
+      <button
+        aria-label={t.previousDay}
+        title={t.previousDay}
+        onClick={() => setDay(shift(day, -1))}
+      >
         <ChevronLeft />
       </button>
       <input
@@ -212,7 +216,11 @@ export function PracticePage({
           if (e.target.value) setDay(e.target.value);
         }}
       />
-      <button aria-label={t.next} onClick={() => setDay(shift(day, 1))}>
+      <button
+        aria-label={t.nextDay}
+        title={t.nextDay}
+        onClick={() => setDay(shift(day, 1))}
+      >
         <ChevronRight />
       </button>
       <button className="link" onClick={() => setDay(localDay())}>

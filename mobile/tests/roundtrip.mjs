@@ -26,7 +26,10 @@ try {
     );
     await page.keyboard.press("Escape");
     await page.waitForTimeout(550);
-    await page.getByText("Export", { exact: true }).click();
+    await page
+      .getByRole("navigation")
+      .getByRole("button", { name: "Export", exact: true })
+      .click();
     const download = page.waitForEvent("download");
     await page.getByText("Export including images · .atlas").click();
     const after = unzipSync(readFileSync(await (await download).path()));

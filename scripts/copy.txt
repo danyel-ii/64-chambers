@@ -162,3 +162,11 @@ mapDelete|Delete this map and its diary?|Diese Zielkarte samt Tagebuch löschen?
 noMatches|No maps match your search.|Keine passenden Zielkarten.
 noActive|All your maps are in the archive.|Alle Zielkarten befinden sich im Archiv.
 noArchived|Your archive is empty.|Dein Archiv ist leer.
+forward|Go forward|Vorwärts
+previousStep|Previous step|Vorheriger Schritt
+previousDay|Previous day|Vorheriger Tag
+nextDay|Next day|Nächster Tag
+navigation|Map navigation|Zielkarten-Navigation
+sheetTab|Sheet|Blatt
+diaryTab|Diary|Tagebuch
+planTab|Plan|Plan

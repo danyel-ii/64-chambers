@@ -122,14 +122,23 @@ try {
       await check();
     }
     await shot("cover");
-    await click(de ? "Tagebuch" : "Diary");
+    await page
+      .getByRole("navigation")
+      .getByRole("button", { name: de ? "Tagebuch" : "Diary", exact: true })
+      .click();
     await page.locator("input[type=date]").fill("2027-01-08");
     await click(de ? "Erledigt" : "Done");
     await page.locator("textarea").first().fill("Studio · 日記");
     await shot("diary");
-    await click("Plan");
+    await page
+      .getByRole("navigation")
+      .getByRole("button", { name: "Plan", exact: true })
+      .click();
     await shot("plan");
-    await click("Export" + (de ? "ieren" : ""));
+    await page
+      .getByRole("navigation")
+      .getByRole("button", { name: de ? "Exportieren" : "Export", exact: true })
+      .click();
     const download = page.waitForEvent("download");
     await click(
       (de ? "Mit Bildern exportieren" : "Export including images") +

@@ -17,14 +17,14 @@ try {
   await input().fill("Studio 🌿");
   await click("DE");
   assert.equal(await input().inputValue(), "Studio 🌿");
-  await click("Weiter");
-  await click("Überspringen");
-  await click("Zurück");
+  await btn("Weiter");
+  await btn("Überspringen");
+  await btn("Vorheriger Schritt");
   await input().fill("Bilder");
   await click("EN");
   for (let i = 1; i <= 8; i++) {
     if (i > 1) await input().fill("Area " + i);
-    await click("Next");
+    await btn("Next");
   }
   await click("Open map");
   await slot("NW");
@@ -37,20 +37,29 @@ try {
   await page.locator("input[type=date]").last().fill("2027-01-15");
   await click("Save");
   await back();
-  await click("Diary");
+  await page
+    .getByRole("navigation")
+    .getByRole("button", { name: "Diary", exact: true })
+    .click();
   await page.locator("input[type=date]").fill("2027-01-08");
   await click("Done");
   await input().fill("Paint");
   await click("Routine sheet · 1");
   await page.getByRole("button", { name: /Weekly/ }).click();
   await page.getByText("✓", { exact: true }).waitFor();
-  await click("Plan");
+  await page
+    .getByRole("navigation")
+    .getByRole("button", { name: "Plan", exact: true })
+    .click();
   await click("Self-reliance · 33");
   assert.equal(await page.locator("select").count(), 33);
   await page.locator("select").first().selectOption("8");
   await back();
   await input().fill("My reason");
-  await click("Overview");
+  await page
+    .getByRole("navigation")
+    .getByRole("button", { name: "Overview", exact: true })
+    .click();
   await slot("C");
   await slot("C");
   await input().fill("Revised");
@@ -61,7 +70,10 @@ try {
   await page.waitForTimeout(300);
   await page.reload();
   await click("Revised");
-  await click("Tagebuch");
+  await page
+    .getByRole("navigation")
+    .getByRole("button", { name: "Tagebuch", exact: true })
+    .click();
   await page.locator("input[type=date]").fill("2027-01-08");
   assert.equal(await input().inputValue(), "Paint");
   await btn("Menü");

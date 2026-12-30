@@ -175,5 +175,13 @@
   "mapDelete": "Diese Zielkarte samt Tagebuch löschen?",
   "noMatches": "Keine passenden Zielkarten.",
   "noActive": "Alle Zielkarten befinden sich im Archiv.",
-  "noArchived": "Dein Archiv ist leer."
+  "noArchived": "Dein Archiv ist leer.",
+  "forward": "Vorwärts",
+  "previousStep": "Vorheriger Schritt",
+  "previousDay": "Vorheriger Tag",
+  "nextDay": "Nächster Tag",
+  "navigation": "Zielkarten-Navigation",
+  "sheetTab": "Blatt",
+  "diaryTab": "Tagebuch",
+  "planTab": "Plan"
 }

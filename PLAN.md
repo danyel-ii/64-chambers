@@ -6,3 +6,4 @@
 6. Harada correction per docs/05. Add v2, test the mirrored chart, long-term plan, practice and history in both clients. Retain v1.
 7. Apply the full opening title and short launcher name in both languages. Preserve package IDs, check existing libraries and rebuild the deliverables.
 8. Make the Android map library searchable and sortable, with optional free-form titles, per-map controls, pins and archive. Preserve existing files and test independent editing, restart, switching, and restore.
+9. Add icon-based navigation and reversible in-app page history. Check setup, map panels, and Android Back.

@@ -26,7 +26,7 @@ try {
   await page.reload();
   await page.getByText(/Recovery copy/).waitFor();
   await click("Safe copy");
-  await click("List");
+  await page.getByRole("button", { name: "List", exact: true }).click();
   await page.getByText(/Long-term goal · Safe copy/).click();
   await page.getByText("Edit · Long-term goal", { exact: true }).click();
   await page.evaluate(() => {

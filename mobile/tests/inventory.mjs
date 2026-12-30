@@ -55,11 +55,17 @@ try {
   assert.deepEqual(await names(), ["Chess"]);
   await click("Clear search");
   await open("Chess");
-  await click("Diary");
+  await page
+    .getByRole("navigation")
+    .getByRole("button", { name: "Diary", exact: true })
+    .click();
   await page.locator("textarea").first().fill("Analyse game");
   await switchMap("Chess");
   await open("School");
-  await click("Diary");
+  await page
+    .getByRole("navigation")
+    .getByRole("button", { name: "Diary", exact: true })
+    .click();
   assert.equal(await page.locator("textarea").first().inputValue(), "");
   await switchMap("School");
   await menu("School");
@@ -84,7 +90,10 @@ try {
   await page
     .getByRole("button", { name: "Switch map · Chess · Copy" })
     .waitFor();
-  await click("Diary");
+  await page
+    .getByRole("navigation")
+    .getByRole("button", { name: "Diary", exact: true })
+    .click();
   assert.equal(
     await page.locator("textarea").first().inputValue(),
     "Analyse game",
@@ -92,7 +101,10 @@ try {
   await page.locator("textarea").first().fill("Separate");
   await switchMap("Chess · Copy");
   await open("Chess");
-  await click("Diary");
+  await page
+    .getByRole("navigation")
+    .getByRole("button", { name: "Diary", exact: true })
+    .click();
   assert.equal(
     await page.locator("textarea").first().inputValue(),
     "Analyse game",

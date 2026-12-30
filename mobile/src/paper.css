@@ -877,3 +877,15 @@ input#mapName {
   flex: 1;
   min-width: 0;
 }
+.historyControls {
+  display: flex;
+  flex: none;
+  margin-left: -10px;
+}
+.historyControls button:disabled {
+  opacity: 0.3;
+}
+nav button svg {
+  width: 23px;
+  height: 23px;
+}

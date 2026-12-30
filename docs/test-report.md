@@ -2,6 +2,10 @@
 
 Tested locally on Apple silicon with Python 3.12.13, Node 20.19.5, Expo 54.0.38, React Native 0.81.5, React 19.1, JDK 17 and Chrome 159.0.8154.113. [Method changes and evidence](05-Harada.md) · [Folio decision record](design.md)
 
+## Android 1.0.4 · Navigation
+
+Chrome exercised the icon toolbar, setup arrows, map and diary back and forward history, and switching to a new destination. The navigation labels work in English and German. Android installed and launched the updated APK on a Galaxy S25 Ultra. The full navigation test ran in Chrome.
+
 ## Android 1.0.3 · Branding
 
 The home header uses the **64 Chambers** name and the map view uses the localized **Overview** label.
@@ -55,6 +59,7 @@ npm run check
 npm test
 node tests/smoke.mjs
 node tests/inventory.mjs
+node tests/navigation.mjs
 node tests/workflow.mjs
 node tests/recovery.mjs
 node tests/browser.mjs

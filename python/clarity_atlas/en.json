@@ -175,5 +175,13 @@
   "mapDelete": "Delete this map and its diary?",
   "noMatches": "No maps match your search.",
   "noActive": "All your maps are in the archive.",
-  "noArchived": "Your archive is empty."
+  "noArchived": "Your archive is empty.",
+  "forward": "Go forward",
+  "previousStep": "Previous step",
+  "previousDay": "Previous day",
+  "nextDay": "Next day",
+  "navigation": "Map navigation",
+  "sheetTab": "Sheet",
+  "diaryTab": "Diary",
+  "planTab": "Plan"
 }
