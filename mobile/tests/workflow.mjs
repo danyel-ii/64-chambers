@@ -13,7 +13,7 @@ try {
   const slot = (p) => page.locator("[data-slot=" + p + "]").click();
   const btn = (s) => page.getByRole("button", { name: s, exact: true }).click();
   await page.goto("http://127.0.0.1:4181/");
-  await click("New map");
+  await page.getByRole("button", { name: "New map", exact: true }).click();
   await input().fill("Studio 🌿");
   await click("DE");
   assert.equal(await input().inputValue(), "Studio 🌿");
@@ -81,7 +81,9 @@ try {
   await click("Löschen");
   page.once("dialog", (d) => d.accept());
   await click("Löschen");
-  await click("Neue Zielkarte");
+  await page
+    .getByRole("button", { name: "Neue Zielkarte", exact: true })
+    .click();
   console.log(
     "PASS new, skip, back, 9 answers, SMART, weekly, diary, self, review, persistence, language, delete",
   );

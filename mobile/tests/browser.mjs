@@ -38,7 +38,7 @@ try {
     };
     const file = async (text, path) => {
       const wait = page.waitForEvent("filechooser");
-      await click(text);
+      await page.getByRole("button", { name: text, exact: true }).click();
       await (await wait).setFiles(path);
     };
     const check = async () => {

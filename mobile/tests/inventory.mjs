@@ -33,7 +33,7 @@ try {
     ["Chess", "Play my first classical tournament."],
     ["School", "Complete my final year with confidence."],
   ]) {
-    await click("New map");
+    await page.getByRole("button", { name: "New map", exact: true }).click();
     await page.getByLabel("Map name (optional)").fill(name);
     await page.locator("textarea").fill(goal);
     await switchMap(name);

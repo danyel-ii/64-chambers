@@ -12,6 +12,8 @@ import {
   ChevronDown,
   Compass,
   Ellipsis,
+  FileInput,
+  FilePlus2,
   FileText,
   Grid3X3,
   HandHeart,
@@ -956,22 +958,28 @@ function App() {
               <span>{t.app.slice(t.app.indexOf("("))}</span>
             </h1>
             {!docs.length && !loading && <p className="quote">{t.method}</p>}
-            <div className={docs.length ? "mapActions" : ""}>
+            <div className="mapActions">
               <button
-                className={docs.length ? "primary" : "primary wide"}
+                className="primary"
+                aria-label={t.new}
                 disabled={loading}
                 onClick={() => create()}
               >
-                <Plus />
-                {t.new}
+                <FilePlus2 aria-hidden />
+                <span className="mapActionHelp" aria-hidden>
+                  {t.new}
+                </span>
               </button>
               <button
-                className={docs.length ? "secondary" : "wide secondary"}
+                className="secondary"
+                aria-label={t.import}
                 disabled={loading}
                 onClick={() => work(importAtlas)}
               >
-                <Upload />
-                {t.import}
+                <FileInput aria-hidden />
+                <span className="mapActionHelp" aria-hidden>
+                  {t.import}
+                </span>
               </button>
             </div>
             {docs.length > 0 && (

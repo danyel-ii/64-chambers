@@ -13,7 +13,7 @@ try {
   console.log(browser.version());
   await page.goto("http://127.0.0.1:4181/");
   const wait = page.waitForEvent("filechooser");
-  await page.getByText("Import map", { exact: true }).click();
+  await page.getByRole("button", { name: "Import map", exact: true }).click();
   await (await wait).setFiles("../shared/fixtures/harada.en.json");
   await page.locator("[data-slot=NW]").waitFor();
   const cd = await page.context().newCDPSession(page);

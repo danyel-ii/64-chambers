@@ -13,7 +13,9 @@ try {
     const file = "/tmp/python-" + lang + ".atlas";
     async function load() {
       const wait = page.waitForEvent("filechooser");
-      await page.getByText("Import map", { exact: true }).click();
+      await page
+        .getByRole("button", { name: "Import map", exact: true })
+        .click();
       await (await wait).setFiles(file);
     }
     await load();

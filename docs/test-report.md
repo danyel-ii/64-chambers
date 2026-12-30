@@ -2,6 +2,10 @@
 
 Tested locally on Apple silicon with Python 3.12.13, Node 20.19.5, Expo 54.0.38, React Native 0.81.5, React 19.1, JDK 17 and Chrome 159.0.8154.113. [Method changes and evidence](05-Harada.md) · [Folio decision record](design.md)
 
+## Android 1.0.6 · Map buttons
+
+Chrome verified the side-by-side icon buttons at 360 and 430 pixels, localized hover and keyboard-focus help, and access to both actions by their accessible names. The Android package was installed and launched on a Galaxy S25 Ultra.
+
 ## Android 1.0.5 · Map covers
 
 Chrome verified seven distinct illustrations offline, a stable automatic cover, persistence of a saved cover after reload, bundle export, replacement by a custom photo and return to the automatic cover. The Android package was installed and launched on a Galaxy S25 Ultra. The cover workflow ran in Chrome.

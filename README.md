@@ -8,7 +8,7 @@ Offline English/German Harada practice on Android and the Python command line. T
 
 ## My maps
 
-Choose **New map** and enter any name in the optional field. Tap the name at the top to return to **My maps**, even with the goal and areas still blank. You can create several independent maps this way. An unnamed map uses the goal as its display name, or **Untitled** if both fields are empty. No category is required.
+Tap the **page with a plus** to create a map and enter any name in the optional field. The **page with an inward arrow** imports a map. Both buttons show their labels on hover and keyboard focus. Tap the name at the top to return to **My maps**, even with the goal and areas still blank. You can create several independent maps this way. An unnamed map uses the goal as its display name, or **Untitled** if both fields are empty. No category is required.
 
 * Tap a row to open the map. Search the current tab by name or goal. Sort by last edit or alphabetically. Pinned maps stay at the top.
 * Use **⋯** beside a map to rename, pin, duplicate, export, archive or delete it. Archiving removes a pin and keeps the map available under **Archive**. Choose **Restore** to return it to **Active**. Deletion asks for confirmation.

@@ -29,6 +29,28 @@ try {
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       );
+      const labels =
+        lang === "EN"
+          ? ["New map", "Import map"]
+          : ["Neue Zielkarte", "Zielkarte importieren"];
+      const actions = labels.map((name) =>
+        page.getByRole("button", { name, exact: true }),
+      );
+      const bounds = await Promise.all(
+        actions.map((button) => button.boundingBox()),
+      );
+      assert(bounds[0].x < bounds[1].x && bounds[0].y === bounds[1].y);
+      assert(bounds.every((box) => box.height >= 76));
+      await actions[1].hover();
+      const help = actions[1].locator(".mapActionHelp");
+      await help.waitFor({ state: "visible" });
+      assert.equal(await help.textContent(), labels[1]);
+      await heading.hover();
+      await help.waitFor({ state: "hidden" });
+      await page.keyboard.press("Tab");
+      await actions[0].focus();
+      await actions[0].locator(".mapActionHelp").waitFor({ state: "visible" });
+      await heading.focus();
       if (width === 360)
         await page.screenshot({
           path:

@@ -6,7 +6,7 @@ try {
   page.setDefaultTimeout(4000);
   await page.goto("http://127.0.0.1:4181/");
   const click = (s) => page.getByText(s, { exact: true }).first().click();
-  await click("New map");
+  await page.getByRole("button", { name: "New map", exact: true }).click();
   await page.locator("textarea").fill("Safe copy");
   await click("Open map");
   await page.keyboard.press("Escape");
