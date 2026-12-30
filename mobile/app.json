@@ -2,7 +2,7 @@
   "expo": {
     "name": "64 Chambers",
     "slug": "clarity-atlas",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "local.clarity.atlas",
@@ -16,7 +16,7 @@
         "foregroundImage": "./assets/adaptive.png",
         "backgroundColor": "#f8f6ef"
       },
-      "versionCode": 5
+      "versionCode": 6
     },
     "plugins": [
       "expo-image-picker"

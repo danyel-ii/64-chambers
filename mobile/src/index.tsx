@@ -63,6 +63,7 @@ import {
   check,
 } from "./model";
 import * as io from "./io";
+import { automaticCover, covers, MapCoverThumb } from "./covers";
 import {
   Inventory,
   readShelf,
@@ -400,7 +401,9 @@ function App() {
     move([
       { view: "home" },
       ...(v === "overview" ? [] : [{ view: "overview" as const }]),
-      { view: v },
+      v === "media"
+        ? { view: v, k: "focal", caption: b.focalAspiration }
+        : { view: v },
     ]);
   }
   async function storeShelf(next: Shelf) {
@@ -442,7 +445,10 @@ function App() {
         return;
       }
       if (op === "duplicate") return duplicateMap(doc);
-      return open(doc, op === "export" ? "export" : "overview");
+      return open(
+        doc,
+        op === "cover" ? "media" : op === "export" ? "export" : "overview",
+      );
     });
   }
   function create(legacy = false) {
@@ -525,7 +531,8 @@ function App() {
           const k = action
             ? actionPath(panel as Pos, slot as Pos)
             : path(field);
-          const photo = photos[k],
+          const photo =
+              photos[k] || (k === "focal" ? automaticCover(a.id) : undefined),
             alt = a.media?.cellImages[k]?.altText;
           const [symbol, tint] = d?.icon.split(":") || ["Compass", "sheet"];
           const Icon = Object.prototype.hasOwnProperty.call(icons, symbol)
@@ -977,6 +984,7 @@ function App() {
                 act={manage}
                 archived={archived}
                 setArchived={setArchived}
+                cover={(map) => <MapCoverThumb map={map} />}
               />
             )}
             {bad.map((k) =>
@@ -1022,7 +1030,18 @@ function App() {
           <>
             <div className="split">
               <span className="kicker">{t.overview}</span>
-              {switchList()}
+              <div className="tools">
+                <button
+                  aria-label={t.mapCover}
+                  title={t.mapCover}
+                  onClick={() =>
+                    go("media", { k: "focal", caption: a.focalAspiration })
+                  }
+                >
+                  <ImagePlus aria-hidden />
+                </button>
+                {switchList()}
+              </div>
             </div>
             <h1 tabIndex={-1}>{a.title || (pr ? t.goal : t.focus)}</h1>
             {a.focalAspiration && <p className="quote">{a.focalAspiration}</p>}
@@ -1123,6 +1142,8 @@ function App() {
             t={t}
             blobs={blobs}
             caption={page.caption || ""}
+            illustrations={page.k === "focal" ? covers : undefined}
+            fallback={page.k === "focal" ? automaticCover(a.id) : undefined}
             fail={fail}
             finish={(v, c, alt, s) =>
               work(async () => {

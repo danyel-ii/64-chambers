@@ -170,3 +170,13 @@ navigation|Map navigation|Zielkarten-Navigation
 sheetTab|Sheet|Blatt
 diaryTab|Diary|Tagebuch
 planTab|Plan|Plan
+mapCover|Map cover|Titelbild der Zielkarte
+coverLibrary|Built-in illustrations|Mitgelieferte Illustrationen
+autoCover|Use automatic cover|Automatisches Titelbild verwenden
+coverHorizon|Horizon|Horizont
+coverOrbit|Orbit|Umlaufbahn
+coverStairs|Steps|Stufen
+coverThreads|Threads|Fäden
+coverLattice|Checkerboard|Schachbrett
+coverPortal|Arch|Bogen
+coverContour|Contours|Höhenlinien

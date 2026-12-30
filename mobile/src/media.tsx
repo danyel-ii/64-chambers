@@ -24,7 +24,12 @@ export function attach(
   m.assets[assetId] = v;
   m.cellImages[k] = { crop, assetId, altText };
 }
-async function render(s: string, mime: string, c?: Crop) {
+export async function renderPhoto(
+  s: string,
+  mime: string,
+  c?: Crop,
+  size = 512,
+) {
   const img = new Image();
   img.src = "data:" + mime + ";base64," + s;
   await img.decode();
@@ -34,8 +39,8 @@ async function render(s: string, mime: string, c?: Crop) {
   const canvas = document.createElement("canvas"),
     sw = c ? c.width * w : w,
     sh = c ? c.height * h : h;
-  canvas.width = c ? 512 : w;
-  canvas.height = c ? 512 : h;
+  canvas.width = c ? size : w;
+  canvas.height = c ? size : h;
   const ctx = canvas.getContext("2d")!;
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -62,7 +67,7 @@ export async function thumbnails(a: Atlas, blobs: Blobs) {
   for (const [k, i] of Object.entries(a.media?.cellImages || {})) {
     const v = a.media!.assets[i.assetId],
       s = blobs[v.sha256];
-    if (s) result[k] = await render(s, v.mimeType, i.crop);
+    if (s) result[k] = await renderPhoto(s, v.mimeType, i.crop);
   }
   return result;
 }
@@ -78,6 +83,8 @@ export function Media({
   t,
   blobs,
   caption,
+  illustrations,
+  fallback,
   finish,
   fail,
 }: {
@@ -86,6 +93,8 @@ export function Media({
   t: Copy;
   blobs: Blobs;
   caption: string;
+  illustrations?: ReadonlyArray<{ label: keyof Copy; src: string }>;
+  fallback?: string;
   finish: (v?: Asset, c?: Crop, alt?: string, s?: string) => void;
   fail: (e: unknown) => void;
 }) {
@@ -96,19 +105,37 @@ export function Media({
     [alt, setAlt] = useState(ref?.altText || "");
   const [crop, setCrop] = useState(ref?.crop);
   const [busy, setBusy] = useState(false);
+  const [illustration, setIllustration] = useState<string>();
+  const currentCover = s ? "data:" + v?.mimeType + ";base64," + s : fallback;
+  function saveIllustration(src: string) {
+    const data = src.slice(src.indexOf(",") + 1);
+    const bytes = binary(data);
+    const asset = {
+      ...dimensions(bytes),
+      byteLength: bytes.length,
+      sha256: hash(bytes),
+    };
+    if (
+      !old ||
+      old.sha256 === asset.sha256 ||
+      confirm(t.change + " · " + t.sure)
+    )
+      finish(asset, { x: 0, y: 0, width: 1, height: 1 }, "", data);
+  }
   async function choose(kind: "choose" | "camera") {
     setBusy(true);
     try {
       const b = await pick(kind);
       if (!b) return;
       const { mimeType } = dimensions(b, false);
-      const data = (await render(base64(b), mimeType)).split(",")[1],
+      const data = (await renderPhoto(base64(b), mimeType)).split(",")[1],
         bytes = binary(data);
       const asset = {
         ...dimensions(bytes),
         byteLength: bytes.length,
         sha256: hash(bytes),
       };
+      setIllustration(undefined);
       setV(asset);
       setS(data);
       setCrop(square(asset, 1, 0.5, 0.5));
@@ -127,7 +154,40 @@ export function Media({
     y = crop && crop.height < 1 ? crop.y / (1 - crop.height) : 0.5;
   return (
     <>
-      <h1>{ref ? t.change : t.add}</h1>
+      <h1>{illustrations ? t.mapCover : ref ? t.change : t.add}</h1>
+      {illustrations && (
+        <section>
+          {(illustration || !s) && (
+            <div className="coverPreview">
+              <img src={illustration || fallback} alt="" />
+            </div>
+          )}
+          <h2>{t.coverLibrary}</h2>
+          <div className="coverLibrary">
+            {illustrations.map(({ label, src }) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={t[label]}
+                title={t[label]}
+                aria-pressed={src === (illustration || currentCover)}
+                disabled={busy}
+                onClick={() => setIllustration(src)}
+              >
+                <img src={src} alt="" />
+              </button>
+            ))}
+          </div>
+          {illustration && (
+            <button
+              className="primary wide"
+              onClick={() => saveIllustration(illustration)}
+            >
+              {t.save}
+            </button>
+          )}
+        </section>
+      )}
       <div className="row">
         <button
           disabled={busy}
@@ -147,7 +207,7 @@ export function Media({
         </button>
       </div>
       {busy && t.loading}
-      {v && s && crop ? (
+      {!illustration && v && s && crop ? (
         <>
           <div className="preview">
             <img
@@ -206,7 +266,7 @@ export function Media({
           </button>
         </>
       ) : (
-        old && <p>{t.missing}</p>
+        !illustration && old && !s && <p>{t.missing}</p>
       )}
       {old && (
         <button
@@ -216,7 +276,7 @@ export function Media({
           }}
         >
           <Trash2 />
-          {t.remove}
+          {illustrations ? t.autoCover : t.remove}
         </button>
       )}
     </>

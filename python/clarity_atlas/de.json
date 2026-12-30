@@ -183,5 +183,15 @@
   "navigation": "Zielkarten-Navigation",
   "sheetTab": "Blatt",
   "diaryTab": "Tagebuch",
-  "planTab": "Plan"
+  "planTab": "Plan",
+  "mapCover": "Titelbild der Zielkarte",
+  "coverLibrary": "Mitgelieferte Illustrationen",
+  "autoCover": "Automatisches Titelbild verwenden",
+  "coverHorizon": "Horizont",
+  "coverOrbit": "Umlaufbahn",
+  "coverStairs": "Stufen",
+  "coverThreads": "Fäden",
+  "coverLattice": "Schachbrett",
+  "coverPortal": "Bogen",
+  "coverContour": "Höhenlinien"
 }

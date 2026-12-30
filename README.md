@@ -17,6 +17,10 @@ Choose **New map** and enter any name in the optional field. Tap the name at the
 
 ![Example inventory](screenshots/inventory.png) ![Map controls](screenshots/manage-map.png)
 
+## Map covers
+
+Open **Map cover** from the image icon above a map or from its **⋯** menu. Choose one of seven built-in illustrations and tap **Save**, or choose a photo. Every map gets an automatic illustration until you choose a cover. The cover appears in **My maps** and on the center card. An explicitly chosen cover travels with a .atlas bundle. The automatic cover is drawn from the built-in library using the map ID.
+
 ## Navigation
 
 Use the header’s left and right arrows to revisit screens in the current map. The right arrow becomes available after going back. The bottom toolbar uses icons for the map, plan, diary, full sheet, and export. Each icon has an English and German accessibility label. During setup, use the arrows below the question to move one step at a time.

@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 const result = await build({
   entryPoints: ["src/index.tsx"],
   bundle: true,
+  loader: { ".jpg": "dataurl" },
   minify: true,
   write: false,
   target: "chrome96",

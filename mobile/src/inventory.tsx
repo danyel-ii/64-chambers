@@ -6,6 +6,7 @@ import {
   Clock3,
   Copy as Duplicate,
   Ellipsis,
+  Image,
   Pin,
   PinOff,
   Search,
@@ -19,7 +20,8 @@ export type Shelf = {
   order: "recent" | "alphabetical";
   items: Record<string, "pinned" | "archived">;
 };
-export type Operation = "open" | "export" | "duplicate" | "delete" | "rename";
+export type Operation =
+  "open" | "export" | "duplicate" | "delete" | "rename" | "cover";
 
 export function readShelf(raw: string | null): Shelf {
   const shelf: Shelf = { order: "recent", items: {} };
@@ -85,6 +87,7 @@ export function Inventory({
   act,
   archived,
   setArchived,
+  cover,
 }: {
   docs: Atlas[];
   shelf: Shelf;
@@ -94,6 +97,7 @@ export function Inventory({
   act: (id: string, op: Operation, name?: string) => void;
   archived: boolean;
   setArchived: (v: boolean) => void;
+  cover: (map: Atlas) => React.ReactNode;
 }) {
   const [query, setQuery] = useState("");
   const [selected, select] = useState<Atlas | null>(null);
@@ -184,6 +188,7 @@ export function Inventory({
                 data-focus={d.id}
                 onClick={() => act(d.id, "open")}
               >
+                {cover(d)}
                 <span className="mapText">
                   <b>
                     {isPinned && <Pin className="pin" aria-label={t.pinMap} />}
@@ -266,6 +271,10 @@ export function Inventory({
                 {pinned ? <PinOff /> : <Pin />}
               </button>
             )}
+            <button className="line" onClick={() => action("cover")}>
+              {t.mapCover}
+              <Image />
+            </button>
             <button className="line" onClick={() => action("duplicate")}>
               {t.duplicate}
               <Duplicate />

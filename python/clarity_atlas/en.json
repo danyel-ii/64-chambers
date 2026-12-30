@@ -183,5 +183,15 @@
   "navigation": "Map navigation",
   "sheetTab": "Sheet",
   "diaryTab": "Diary",
-  "planTab": "Plan"
+  "planTab": "Plan",
+  "mapCover": "Map cover",
+  "coverLibrary": "Built-in illustrations",
+  "autoCover": "Use automatic cover",
+  "coverHorizon": "Horizon",
+  "coverOrbit": "Orbit",
+  "coverStairs": "Steps",
+  "coverThreads": "Threads",
+  "coverLattice": "Checkerboard",
+  "coverPortal": "Arch",
+  "coverContour": "Contours"
 }

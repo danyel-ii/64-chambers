@@ -889,3 +889,40 @@ nav button svg {
   width: 23px;
   height: 23px;
 }
+.mapOpen {
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  column-gap: 9px;
+}
+.mapCoverThumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: start;
+}
+.mapOpen b { grid-column: 2; grid-row: 1; }
+.mapOpen time { grid-column: 3; }
+.mapOpen .mapGoal, .mapOpen small { grid-column: 2 / -1; }
+.mapOpen small { align-self: start; }
+.coverPreview {
+  width: min(100%, 248px);
+  margin: 0 auto 20px;
+  box-shadow: var(--shadow);
+}
+.coverPreview img, .coverLibrary img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.coverLibrary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.coverLibrary button { min-width: 0; border: 1px solid var(--line); }
+.coverLibrary button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
